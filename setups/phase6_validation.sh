@@ -34,8 +34,6 @@ echo "📁 2. Checking for forbidden files (should be empty)..."
 ARCHIVE_FILES=$(ls -1 "$AJD_HOME/data/archive/" 2>/dev/null | wc -l || echo "0")
 SNAPSHOTS_LOGS=$(find "$AJD_HOME/data/snapshots/" -name "*.log" 2>/dev/null | wc -l || echo "0")
 
-# screenshot images in docs are OK (needed for README)
-BAD_PNGS=$(ls -1 "$AJD_HOME/docs/" -name "*screenshot*.png" 2>/dev/null | grep -c "^$" || echo "0")
 echo "   Archive dir items: $ARCHIVE_FILES (should be empty)"
 echo "   Snapshot logs: $SNAPSHOTS_LOGS (should be 0)"
 
@@ -44,16 +42,26 @@ echo ""
 echo "🧪 3. Testing service endpoints..."
 # Skip if port already blocked by other service
 if command -v curl &>/dev/null; then
-    # Test on non-conflicting port first
-    python3 "$AJD_HOME/app/app.py" --port 5081 > "$AJD_HOME/data/logs/server.log" 2>&1 &
+    # Find a free port (try 5081, 5082, 5083...)
+    TEST_PORT=5081
+    while lsof -ti:$TEST_PORT >/dev/null 2>&1; do
+        TEST_PORT=$((TEST_PORT + 1))
+        if [ $TEST_PORT -gt 5090 ]; then
+            echo "   ⚠️  Could not find free port in 5081-5090 range"
+            break
+        fi
+    done
+    
+    # Start server with AUTH_REQUIRED=false (general version default)
+    AJD_AUTH_REQUIRED=false python3 "$AJD_HOME/app/app.py" --port $TEST_PORT > "$AJD_HOME/data/logs/server.log" 2>&1 &
     PID=$!
     sleep 3
-    RESP=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5081/ 2>/dev/null || echo "ERR")
-    if [ "$RESP" = "401" ] || [ "$RESP" = "ERR" ]; then
-        echo "⚠️  Service responded with $RESP (expected 401 after login is OK)"
-        ERRORS=$((ERRORS + 1))
+    RESP=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$TEST_PORT/ 2>/dev/null || echo "ERR")
+    if [ "$RESP" = "200" ]; then
+        echo "   ✅ Service health check passed (HTTP $RESP)"
     else
-        echo "✅ Service health check passed (HTTP $RESP)"
+        echo "   ❌ Service responded with $RESP (expected 200)"
+        ERRORS=$((ERRORS + 1))
     fi
     kill $PID 2>/dev/null || true
 fi

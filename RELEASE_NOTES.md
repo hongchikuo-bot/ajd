@@ -1,10 +1,8 @@
-# GitHub Release Notes - AJD v0.4.0
+# GitHub Release Notes - AJD v0.5.0
 
-## What's New in 0.4.0
+## 🎯 What's New in v0.5.0
 
-### 🎉 One-command Deployment Complete
-
-### ✅ Core Features
+### Core Features
 - **Phase 1**: Engine extraction complete (clean from private dashboard)
 - **Phase 2**: Universal adapter layer for schedulers and services  
 - **Phase 3**: Documentation set (README.md, README-zh.md, SETUP.md, AGENTS.md)
