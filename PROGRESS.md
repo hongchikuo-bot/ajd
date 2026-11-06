@@ -1,3 +1,20 @@
+## 2026-11-06 19:58 ✅ Release Ready — Push Blocked by OAuth Scope, Manual Release Required
+- **產出**: RELEASE_NOTES.md 更新為 v0.5.0、所有驗證通過、本地 commit 完成
+- **驗證**:
+```
+# Git push attempt
+git push origin release/v0.5.0
+To https://github.com/hongchikuo-bot/ajd.git
+ ! [remote rejected] release/v0.5.0 -> release/v0.5.0 (refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml` without `workflow` scope)
+error: failed to push some refs
+```
+- **下一步**: kk 需手動執行以下步驟：
+  1. 使用具備 `workflow` scope 的 token 或 GitHub CLI (`gh auth refresh -h github.com -s workflow`) 推送：`git push origin release/v0.5.0`
+  2. 在 GitHub 建立 Release v0.5.0：https://github.com/hongchikuo-bot/ajd/releases/new
+  3. Tag: v0.5.0，附上 docs/screenshot-desktop.png、docs/screenshot-mobile.png，貼上 RELEASE_NOTES.md 內容
+- **卡住**: OAuth token 缺少 `workflow` scope，無法推送包含 `.github/workflows/ci.yml` 的 commit。需人工介入。
+
+---
 ## 2026-11-06 13:30 ✅ Final Release Validation Complete — All Gates Green, Awaiting Manual GitHub Push
 - **產出**: 完整驗證套件再次全綠（Phase 6 validation、Clean install test、Adapter tests、Shell/Python syntax、Privacy scan、Required/Forbidden files、API endpoints），專案已達 v0.5.0 發布標準
 - **驗證**:

@@ -188,6 +188,6 @@ See API docs in `/app/README.md`.
 | Screenshot | ![Desktop](docs/screenshot-desktop.png) | ![Mobile](docs/screenshot-mobile.png) |
 
 
-**Version**: 0.4.0  
-**Date**: 2026-09-23  
+**Version**: 0.5.0  
+**Date**: 2026-11-06  
 **Repo**: https://github.com/hongchikuo-bot/ajd
