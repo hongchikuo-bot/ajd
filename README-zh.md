@@ -195,7 +195,7 @@ exit 0
 
 ```bash
 # 查看最近收錄的 heartbeat 事件
-curl http://localhost:5080/api/heartbeats | jq '.[]'
+curl http://localhost:5080/api/state | jq '.heartbeats'
 ```
 
 ---

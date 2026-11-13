@@ -19,7 +19,6 @@
 
 1. **Read** these files (all in `$AJD_HOME`, no path spaces):
    - `projects.json` — job registry（由 install.sh 自動複製自 projects.example.json）
-   - `data/snapshots/` — 歷史報表、縮圖
 
 2. **Do NOT modify** any files outside `$AJD_HOME`
    - Respect the local-only constraint set above

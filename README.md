@@ -56,7 +56,7 @@ Open your browser and visit: `http://localhost:5080/`
 
 ## Why Do I Care About Heartbeats? 🎯
 
-**This is AJD's soul.** Run `phase6_test.sh` to simulate failures and see the alerts in action.
+**This is AJD's soul.**
 
 ### The Problem: Cron Lies by Omission
 
