@@ -1,27 +1,32 @@
-# GitHub Release Summary — v0.5.0
+# GitHub Release Summary — v0.5.1
 
-**Release Date**: 2026-10-17  
-**Version**: 0.5.0 (General Availability)  
-**License**: MIT  
+**Release Date**: 2026-11-14
+**Version**: 0.5.1 (CI-Enabled Patch)
+**License**: MIT
 
-## 🎯 What's New in v0.5.0
+## 🎯 What's New in v0.5.1
 
-### Core Features
-✅ **General-purpose adapter layer** — Works with any scheduler (crontab, launchd, systemd, Hermes cron) and any service (http health checks, port tests, Docker containers)  
-✅ **Cross-platform deployment** — macOS & Linux support via `curl | bash` one-command install  
-✅ **Universal heartbeat protocol** — Simple HTTP POST that any language can use to report job status  
-✅ **Agent-agnostic setup** — Auto-detects user's agent (Hermes, Claude, Cursor) or provides manual templates  
+### Core Features (carried from v0.5.0)
+✅ **General-purpose adapter layer** — Works with any scheduler (crontab, launchd, systemd, Hermes cron) and any service (http health checks, port tests, Docker containers)
+✅ **Cross-platform deployment** — macOS & Linux support via `curl | bash` one-command install
+✅ **Universal heartbeat protocol** — Simple HTTP POST that any language can use to report job status
+✅ **Agent-agnostic setup** — Auto-detects user's agent (Hermes, Claude, Cursor) or provides manual templates
+
+### New in v0.5.1
+✅ **GitHub Actions CI workflow** — Automated validation on every push/PR (6 jobs: syntax, adapter tests, clean install, privacy scan, required files, forbidden files)
+✅ **Local dev install flag** — `install.sh --local` for testing from local source directory
+✅ **Refactored adapters package** — Format definitions moved to `registry.py` for cleaner imports
 
 ### Security & Privacy
-🔒 **Zero data upload** — All operations run locally on the user's machine  
-🔒 **No hardcoded secrets** — Empty `projects.json` template provided for users to fill in safely  
-🔒 **Privacy scan included** — Pre-release validation ensures no private data leakage  
+🔒 **Zero data upload** — All operations run locally on the user's machine
+🔒 **No hardcoded secrets** — Empty `projects.json` template provided for users to fill in safely
+🔒 **Privacy scan included** — Pre-release validation ensures no private data leakage
 
 ### Documentation
-📖 Full English README with usage examples  
-📖 Chinese README (README-zh.md) for 中文使用者  
-📖 SETUP.md — Manual installation guide (no agent required)  
-📖 AGENTS.md — Configuration spec for AI agents to read and complete setup  
+📖 Full English README with usage examples
+📖 Chinese README (README-zh.md) for 中文使用者
+📖 SETUP.md — Manual installation guide (no agent required)
+📖 AGENTS.md — Configuration spec for AI agents to read and complete setup
 
 ---
 
@@ -33,9 +38,11 @@
 ✅ app/app.py (python3 -m py_compile → success)
 ✅ app/harvest.py (python3 -m py_compile → success)
 ✅ app/test_adapters.py (python3 -m py_compile → success)
+✅ All setups/*.sh (bash -n → exit 0)
+✅ test_clean_install.sh (bash -n → exit 0)
 ```
 
-### ✅ API Endpoints Verified
+### ✅ API Endpoints Verified (Local Clean Install Test)
 | Endpoint | Method | Expected | Actual | Status |
 |----------|--------|----------|--------|--------|
 | `/` | GET | 200 | 200 | ✅ |
@@ -68,6 +75,17 @@ grep -rIl -e macmima1234 -e hckytbot -e kuohome \
 - manifest.webmanifest: title = "AJD · AI agents job dashboard" ✓
 - index.html: No KK personal name residues ✓
 - projects.example.json: Version template schema (with `<YOUR_PROJECT_NAME>`) ✓
+
+### ✅ CI Workflow (Ready for GitHub Actions)
+```yaml
+# .github/workflows/ci.yml — 6 jobs:
+# 1. syntax          - Shell & Python syntax checks
+# 2. adapter-tests   - All 7 adapters pass
+# 3. clean-install   - Fresh install + service + endpoints + heartbeat
+# 4. privacy-scan    - Zero private data patterns in app/
+# 5. required-files  - All 9 required files present
+# 6. forbidden-files - Zero forbidden files/dirs, no unexpected logs/PNGs
+```
 
 ---
 
@@ -142,7 +160,7 @@ Or for failures:
 ```bash
 curl -X POST http://localhost:5080/api/heartbeat \
   -H 'Content-Type: application/json' \
-  -d '{"job":"myscheduler","status":"failed" "note":"Download failed: 429 Too Many Requests"}'
+  -d '{"job":"myscheduler","status":"failed","note":"Download failed: 429 Too Many Requests"}'
 ```
 
 AJD tracks missed heartbeats to detect silent failures in your jobs.
@@ -165,11 +183,11 @@ AJD tracks missed heartbeats to detect silent failures in your jobs.
 
 ## 🔗 Related Documentation
 
-- [README.md](README.md) — Full English feature documentation  
-- [README-zh.md](README-zh.md) — Chinese usage guide  
-- [SETUP.md](SETUP.md) — Manual setup (no AI agent required)  
-- [AGENTS.md](AGENTS.md) — Configuration spec for AI agents  
-- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — Common issues and fixes  
+- [README.md](README.md) — Full English feature documentation
+- [README-zh.md](README-zh.md) — Chinese usage guide
+- [SETUP.md](SETUP.md) — Manual setup (no AI agent required)
+- [AGENTS.md](AGENTS.md) — Configuration spec for AI agents
+- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — Common issues and fixes
 
 ---
 
@@ -192,7 +210,7 @@ AJD tracks missed heartbeats to detect silent failures in your jobs.
 
 ## 🙏 Acknowledgments
 
-Built with ❤️ for open-source monitoring.  
-Forked from kk's private "Dashboard Monitoring" into a clean, reusable open-source project.  
+Built with ❤️ for open-source monitoring.
+Forked from kk's private "Dashboard Monitoring" into a clean, reusable open-source project.
 
 License: MIT — Free to modify, distribute, and use for personal or commercial purposes.
