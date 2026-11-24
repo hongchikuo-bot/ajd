@@ -1,6 +1,6 @@
 # GitHub Release Summary — v0.5.1
 
-**Release Date**: 2026-11-15
+**Release Date**: 2026-11-22
 **Version**: 0.5.1 (CI-Enabled Patch)
 **License**: MIT
 
@@ -32,7 +32,7 @@
 
 ### ✅ Validation Results
 
-**Latest Local Validation**: 2026-11-16 02:35 CST — All 7 gates pass (Clean Install Test, Adapter Tests, Syntax Checks, Privacy Scan, Required Files, Forbidden Files, CI Workflow YAML)
+**Latest Local Validation**: 2026-11-22 09:30 CST — All 7 gates pass (Clean Install Test, Adapter Tests, Syntax Checks, Privacy Scan, Required Files, Forbidden Files, CI Workflow YAML)
 
 ### ✅ Syntax Checks
 ```bash
@@ -71,6 +71,12 @@ grep -rIl -e macmima1234 -e hckytbot -e kuohome \
      -e ethubs -e zaiditong -e hermesagent \
      -e kuo_bot -e wabi-sabi ~/root/ajd/app/ | grep -v __pycache__
 # Result: 0 matches (no private data leakage)
+```
+
+### ✅ Release Package
+```
+SHA256: 9847ab903d72b2d3a860e9bb1f0bf29b018e84db310df9791b0b79b7a7eae992
+File:   ajd_release_v1.zip
 ```
 
 ### ✅ UI Genericity Checks
